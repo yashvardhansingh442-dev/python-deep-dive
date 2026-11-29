@@ -78,6 +78,7 @@ select = [
 "tests/**" = ["B011"]
 # learning-codes/ are study notes with long explanatory comments
 "learning-codes/**" = ["E501"]
+"learning-codes/**/*.ipynb" = ["B018", "B015", "C408", "C405", "SIM222", "SIM223"]
 
 # ---- mypy (make typecheck runs --strict on src/) ----------------------------
 [tool.mypy]
