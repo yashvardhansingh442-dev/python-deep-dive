@@ -6,7 +6,6 @@
 **Subject area:** D.3.4 Programming Languages: Processors, Compilers, Optimization
 **Keywords:** LLVM, Python, Compiler
 **Funding:** DARPA XDATA program
-**Companion paper:** *The NumPy array: a structure for efficient numerical computation* (van der Walt, Colbert, Varoquaux, 2011), which is reference [3]. **That paper explains *what* an ndarray is. This paper explains *how a compiler can exploit it* to remove Python's interpreter overhead.**
 
 ---
 
@@ -63,7 +62,7 @@ Numba is a **function-at-a-time Just-in-Time (JIT) compiler for CPython** that t
 
 ### 2.2 Why ndarrays make compilation easy
 - The ndarray gives **dimensionality, type and data layout** information, so Numba can **generate specialized loops in machine code**.
-- Native in-memory structure of an ndarray (this is exactly the NumPy paper's structure):
+- Native in-memory structure of an ndarray:
   - a **data pointer** to the base of the buffer
   - an integer array for **shape** (dimensionality)
   - an integer array for **strides** (bytes between elements along each dimension)
@@ -263,7 +262,6 @@ def axpy(a, x, y):
 | Loops over data | 2 passes | **1 fused loop** |
 | Intermediate values | Stored in memory | Held in **CPU registers** |
 
-*(This directly attacks the "hidden temporary arrays" problem described in the NumPy 2011 paper, Section 4.1.)*
 
 ### 4.6 Lowering (page 4)
 - "Straightforward": all values are typed, so each operation is translated to **LLVM IR** using an **implementation registry** (for both built-in and user-defined functions).
@@ -620,19 +618,4 @@ def copy_array(inp, out):
 
 ---
 
-## 10. How This Paper Connects to the NumPy 2011 Paper
-
-| NumPy paper (2011) | Numba paper (2015) |
-|---|---|
-| Array = **data pointer + dtype + shape + strides** | Numba **reads exactly these fields** to compute element offsets in compiled loops |
-| **Vectorization** moves loops from Python into pre-written C | **JIT compilation** lets you write the loop in Python and still get C speed |
-| **Temporary arrays** are a hidden cost of compound expressions (`x**2 - 3*x + 4`) | **Array expression rewrite** fuses them into one loop with one output |
-| Faster still via **Cython/Theano/numexpr** | Numba is a **Cython alternative**: no separate language or boilerplate, just a decorator |
-| **Homogeneous typed memory** | The reason **type inference is possible and so effective** |
-| CPU-only, in-memory model | Adds **GPU targets** (CUDA, HSA) with the same Python front-end |
-
-**Reading order tip:** read the NumPy 2011 paper first to understand strides and vectorization, then this paper to see how a compiler turns Python loops over those arrays into machine code.
-
----
-
-*Notes prepared from "Numba: A LLVM-based Python JIT Compiler" (Lam, Pitrou, Seibert, LLVM-HPC2015, ACM, 2015). Notes follow the structure of the NumPy-array (2011) notes. The practice-code section and the "modern notes" reflect current Numba behavior, which differs from the 2015 version described in the paper.*
+*Notes prepared from "Numba: A LLVM-based Python JIT Compiler" (Lam, Pitrou, Seibert, LLVM-HPC2015, ACM, 2015). The practice-code section and the "modern notes" reflect current Numba behavior, which differs from the 2015 version described in the paper.*
