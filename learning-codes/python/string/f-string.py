@@ -10,18 +10,15 @@ print(f"My name is {first_name} {last_name}.")  # this will print "My name is Jo
 var = "bro"
 print(f"hello {var}!")
 
-
 # integers
 x = 10
 print(f"the age is {x} years old")
-
 
 # float
 price = 100.99
 gpa = 3.7
 print(f"the total is {price} cents")
 print(f"Your gpa is {gpa}")
-
 
 # boolean
 is_student = True
