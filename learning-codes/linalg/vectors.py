@@ -3,6 +3,7 @@ print(v)  # Display the vector
 print(len(v))  # Display the length of the vector
 print(sum(v))  # Calculate the sum of the vector
 
+
 # Another way to calculate the sum of a vector
 result = 0  # Start sum at zero
 for i in range(len(v)):  # Loop through each index
