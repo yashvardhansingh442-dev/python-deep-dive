@@ -1,4 +1,3 @@
-
 # COLLECTIONS
 # Collections store multiple values in a single variable.
 
@@ -21,8 +20,8 @@ print(grocery_set)
 
 
 # BUILT-IN FUNCTIONS
-print(dir(fruits))       # Shows available list methods
-print(help(fruits))    # Shows list documentation
+#print(dir(fruits))       # Shows available list methods
+#print(help(fruits))    # Shows list documentation
 
 print(len(fruits))       # Returns the number of elements
 print("apple" in fruits) # Checks if an element exists
